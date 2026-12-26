@@ -1,65 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>MathQuest Game</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f2" />
+    <meta
+      name="description"
+      content="Master math through 12 quick challenges, helpful lessons and star rewards."
+    />
+    <title>MathQuest</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav">
+        <a class="brand" href="./">
+          <span class="brand-icon">✳</span>
+          Math<span>Quest</span>
+        </a>
 
-  <header>🌟 MathQuest: Learn & Play! 🌟</header>
-
-  <!-- Welcome Modal with Hints -->
-  <div id="introModal" class="modal">
-    <div class="modal-content">
-      <h2>Welcome to MathQuest!</h2>
-      <p>🎯 Solve fun math puzzles! Earn stars and unlock trophies!</p>
-      <ul style="text-align: left; font-size: 1.1em; margin-top: 15px;">
-        <li>➕<strong>Addition</strong>,➖<strong>Subtraction</strong>,✖️<strong>Multiplication</strong>,➗<strong>Division</strong>,📐<strong>Algebraic Formulae</strong>,📏<strong>Theorems</strong></li>
-        <li>🧠 Answer within <strong>10 seconds</strong> per question!</li>
-        <li>💡 If you're stuck, a <strong>hint video</strong> will help you!</li>
-        <li>⭐ Collect stars for each correct answer</li>
-        <li>⏳ Take a short <strong>break every 10 minutes</strong></li>
-        <li>🎉 Complete all 12 levels to win the medal!</li>
-      </ul>
-      <button id="startBtn" style="margin-top: 20px;">Start Game</button>
-    </div>
-  </div>
-
-  <!-- Game Status Bar -->
-  <div class="status">
-    <div>⏰ Time: <span id="timer">10</span>s</div>
-    <div>⭐ Stars: <span id="stars">0</span></div>
-  </div>
-
-  <!-- Progress Bar -->
-  <div class="progress-container">
-    <div id="progress-bar" class="progress-bar"></div>
-  </div>
-
-  <!-- Break Message -->
-  <div id="break-message">Time for a 5-minute break! ⏳ Relax and return soon! 🧘‍♂️</div>
-
-  <!-- Quiz Area -->
-  <div id="quiz"></div>
-
-  <!-- Celebration -->
-  <div id="celebration" style="display: none;">🎉 Great Job! 🎉</div>
-
-  <!-- Congratulations Message -->
-  <div id="congratulations">
-    <h1>🏆 Congratulations! You completed the MathQuest! 🏆</h1>
-    <div id="medal"></div>
-    <div id="balloons"></div>
-  </div>
-
-  <!-- Video Hint Player -->
-  <div id="videoHint" style="display: none; margin-top: 20px;">
-    <h3>Need help? Watch this:</h3>
-    <iframe id="hintVideoFrame" width="560" height="315" frameborder="0" allowfullscreen></iframe>
-  </div>
-
-  <!-- Script -->
-  <script src="script.js"></script>
-</body>
+        <nav aria-label="Main navigation">
+          <a href="#play">Play</a>
+          <a href="#learn">Learn</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> THE MATH CHALLENGE</p>
+          <h1 id="page-title">
+            Make every <br class="desktop-break" />number <em>count.</em>
+          </h1>
+          <p class="intro-copy">
+            Twelve challenges, six math topics. Think fast, collect stars and
+            learn something new with every question.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="math-tile tile-plus">+</span
+          ><span class="math-tile tile-times">×</span>
+          <span class="math-tile tile-divide">÷</span
+          ><span class="math-tile tile-equals">=</span>
+          <span class="art-spark">✦</span><span class="art-spark small">✧</span>
+        </div>
+      </section>
+      <section id="play" class="game-shell" aria-label="MathQuest game">
+        <div class="game-main">
+          <div class="game-top">
+            <h2>Your quest</h2>
+            <span class="session-label" id="session-label">Ready to play</span>
+          </div>
+          <div class="status">
+            <div class="stat">
+              <span class="stat-icon time-icon" aria-hidden="true">◷</span>
+              <div>
+                <span>Time left</span
+                ><strong><span id="timer">10</span><small>s</small></strong>
+              </div>
+              <div class="timer-track" aria-hidden="true">
+                <div id="timer-fill"></div>
+              </div>
+            </div>
+            <div class="stat">
+              <span class="stat-icon star-icon" aria-hidden="true">★</span>
+              <div><span>Stars earned</span><strong id="stars">0</strong></div>
+            </div>
+            <div class="stat">
+              <span class="stat-icon level-icon" aria-hidden="true">↗</span>
+              <div>
+                <span>Level</span
+                ><strong id="level-counter">—<small> / 12</small></strong>
+              </div>
+            </div>
+          </div>
+          <div class="progress-label">
+            <span>Quest progress</span
+            ><strong id="progress-text">0 / 12</strong>
+          </div>
+          <div
+            class="progress-container"
+            role="progressbar"
+            aria-label="Quest progress"
+            aria-valuemin="0"
+            aria-valuemax="12"
+            aria-valuenow="0"
+          >
+            <div id="progress-bar"></div>
+          </div>
+          <section id="introModal" class="panel welcome">
+            <div class="welcome-icon" aria-hidden="true">✦</div>
+            <h2>Ready, set, solve!</h2>
+            <p>
+              Answer in 10 seconds to earn a star. If you need help, pause and
+              watch a lesson before trying again.
+            </p>
+            <button class="primary" id="startBtn">
+              Start quest <span aria-hidden="true">→</span>
+            </button>
+            <p class="note">No sign-up. Just you and a little math.</p>
+          </section>
+          <section
+            id="quiz"
+            class="panel quiz"
+            hidden
+            aria-label="Question"
+          ></section>
+          <section id="break-message" class="panel welcome" hidden>
+            <div class="welcome-icon" aria-hidden="true">☕</div>
+            <h2>Time for a break!</h2>
+            <p>
+              Rest your eyes and stretch. Your quest will resume when the
+              five-minute break is over.
+            </p>
+            <p class="break-count" id="break-count">5:00</p>
+          </section>
+          <section
+            id="congratulations"
+            class="panel welcome"
+            hidden
+            aria-live="polite"
+          ></section>
+        </div>
+        <aside class="journey" aria-labelledby="journey-title">
+          <h2 id="journey-title">Quest map</h2>
+          <p>Six topics to explore</p>
+          <ol id="topic-map" class="topic-map"></ol>
+          <div class="journey-tip">
+            <span aria-hidden="true">✦</span>
+            <p>
+              <strong>Learning comes first.</strong><br />Use a hint anytime you
+              get stuck.
+            </p>
+          </div>
+        </aside>
+      </section>
+      <section id="learn" class="learning" aria-labelledby="learn-title">
+        <div class="learning-heading">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> LEARN AT YOUR PACE</p>
+            <h2 id="learn-title">A little extra practice.</h2>
+          </div>
+          <p>Helpful video lessons for all six topics.</p>
+        </div>
+        <div class="resource-grid" id="resource-grid"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <p>&copy; Paresh R. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
 </html>
