@@ -3,9 +3,8 @@
 ## 🔗 Live Demo
 [View Project](https://mathquest-paresh.netlify.app/)
 
-MathQuest is an interactive web game designed to help kids practice and enjoy math through fun challenges and rewards.
-It features 10 levels of increasing difficulty, covering basic arithmetic and algebraic formulas.
-Players earn stars for correct answers and are celebrated with balloon animations on completing levels.
-The game includes a timer, visual instructions, and break reminders to support healthy screen time. 
-If a player answers incorrectly, helpful YouTube videos are automatically suggested to reinforce learning. 
-MathQuest was built using HTML, CSS and JavaScript combining education with engaging gameplay.
+MathQuest is an interactive web-based educational game designed to make mathematics engaging and enjoyable through challenges and rewards. It features 12 levels covering addition, subtraction, multiplication, division, algebraic identities, and geometry theorems, helping players strengthen their mathematical knowledge.
+
+The game features timed challenges, star-based rewards, interactive progress tracking, animated celebrations, and medal achievements. Integrated YouTube video lessons and personalized question hints help players understand mathematical concepts, while retry options and scheduled break reminders encourage a balanced learning experience.
+
+MathQuest is built using HTML5, CSS3, and vanilla JavaScript. Its modern, responsive interface incorporates smooth animations, interactive components, and dynamic gameplay mechanics, providing an engaging and accessible learning experience across desktop, tablet, and mobile devices.
